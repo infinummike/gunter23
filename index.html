@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Михаил Гюнтер — Тренер по баскетболу</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --orange: #F47B20;
+      --dark:   #111111;
+      --gray:   #1a1a1a;
+      --light:  #f5f5f5;
+      --text:   #333;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: var(--text);
+      background: #fff;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      background: rgba(17,17,17,0.96);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 48px;
+      z-index: 100;
+    }
+    nav .logo {
+      font-size: 1.4rem; font-weight: 800;
+      color: #fff; letter-spacing: 1px;
+    }
+    nav .logo span { color: var(--orange); }
+    nav ul {
+      list-style: none; display: flex; gap: 32px;
+    }
+    nav ul li a {
+      color: #ccc; text-decoration: none; font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    nav ul li a:hover { color: var(--orange); }
+    nav .cta-nav {
+      background: var(--orange); color: #fff;
+      padding: 10px 24px; border-radius: 6px;
+      text-decoration: none; font-weight: 700; font-size: 0.9rem;
+      transition: opacity 0.2s;
+    }
+    nav .cta-nav:hover { opacity: 0.85; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 60%, #2a1500 100%);
+      display: flex; align-items: center;
+      padding: 120px 48px 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '🏀';
+      position: absolute; right: -40px; top: 50%;
+      transform: translateY(-50%);
+      font-size: 420px; opacity: 0.04;
+      pointer-events: none;
+    }
+    .hero-content { max-width: 680px; }
+    .hero-badge {
+      display: inline-block;
+      background: var(--orange);
+      color: #fff; font-size: 0.8rem; font-weight: 700;
+      padding: 6px 16px; border-radius: 20px;
+      margin-bottom: 24px; letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 900; color: #fff;
+      line-height: 1.1; margin-bottom: 16px;
+    }
+    .hero h1 span { color: var(--orange); }
+    .hero .subtitle {
+      color: #aaa; font-size: 1.15rem; line-height: 1.7;
+      margin-bottom: 40px;
+    }
+    .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--orange); color: #fff;
+      padding: 16px 36px; border-radius: 8px;
+      text-decoration: none; font-weight: 700; font-size: 1rem;
+      transition: opacity 0.2s; display: inline-block;
+    }
+    .btn-primary:hover { opacity: 0.85; }
+    .btn-secondary {
+      border: 2px solid #444; color: #ccc;
+      padding: 16px 36px; border-radius: 8px;
+      text-decoration: none; font-weight: 700; font-size: 1rem;
+      transition: border-color 0.2s, color 0.2s; display: inline-block;
+    }
+    .btn-secondary:hover { border-color: var(--orange); color: var(--orange); }
+
+    /* ── STATS ── */
+    .stats {
+      background: var(--orange);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      text-align: center;
+    }
+    .stat-item {
+      padding: 40px 20px;
+      border-right: 1px solid rgba(255,255,255,0.2);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-size: 2.5rem; font-weight: 900; color: #fff;
+      line-height: 1;
+    }
+    .stat-label {
+      color: rgba(255,255,255,0.85); font-size: 0.85rem;
+      margin-top: 8px; font-weight: 500;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 96px 48px; }
+    .section-label {
+      font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 2px; color: var(--orange); margin-bottom: 12px;
+    }
+    h2 {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 900; line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      color: #666; font-size: 1.05rem; line-height: 1.7;
+      max-width: 580px; margin-bottom: 56px;
+    }
+
+    /* ── ABOUT ── */
+    .about { background: var(--light); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center; max-width: 1100px; margin: 0 auto;
+    }
+    .about-img {
+      background: linear-gradient(145deg, #222, #333);
+      border-radius: 16px; aspect-ratio: 4/5;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 120px; color: rgba(255,255,255,0.08);
+      position: relative; overflow: hidden;
+    }
+    .about-img::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 4px;
+      background: var(--orange);
+    }
+    .about-img .img-placeholder {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 12px;
+    }
+    .about-img .img-placeholder span { font-size: 0.8rem; color: #555; }
+    .achievements {
+      list-style: none; margin-top: 32px; display: flex;
+      flex-direction: column; gap: 16px;
+    }
+    .achievements li {
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: 0.95rem; color: #444; line-height: 1.5;
+    }
+    .achievements li::before {
+      content: '▸'; color: var(--orange); font-weight: 700;
+      flex-shrink: 0; margin-top: 2px;
+    }
+
+    /* ── SERVICES ── */
+    .services { background: #fff; }
+    .services-inner { max-width: 1100px; margin: 0 auto; }
+    .cards {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    .card {
+      border: 1px solid #e8e8e8; border-radius: 16px;
+      padding: 36px 28px; transition: transform 0.2s, box-shadow 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.1); }
+    .card.featured {
+      background: var(--dark); border-color: var(--dark);
+      color: #fff;
+    }
+    .card.featured .card-sub { color: #888; }
+    .card.featured h3 { color: #fff; }
+    .card-icon { font-size: 2rem; margin-bottom: 20px; }
+    .card h3 { font-size: 1.2rem; font-weight: 800; margin-bottom: 12px; }
+    .card .card-sub { color: #777; font-size: 0.9rem; line-height: 1.7; margin-bottom: 24px; }
+    .card ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .card ul li { font-size: 0.88rem; color: #555; display: flex; gap: 8px; }
+    .card.featured ul li { color: #bbb; }
+    .card ul li::before { content: '✓'; color: var(--orange); font-weight: 700; flex-shrink: 0; }
+    .card-price {
+      margin-top: 28px; padding-top: 20px;
+      border-top: 1px solid #eee;
+      font-size: 0.85rem; color: #999;
+    }
+    .card.featured .card-price { border-color: #333; }
+
+    /* ── CAMP ── */
+    .camp {
+      background: linear-gradient(135deg, var(--dark) 0%, #1a0d00 100%);
+      color: #fff;
+    }
+    .camp-inner { max-width: 1100px; margin: 0 auto; }
+    .camp h2 { color: #fff; }
+    .camp .section-sub { color: #888; }
+    .camp-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+      align-items: start;
+    }
+    .camp-info h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: 20px; }
+    .camp-details {
+      display: flex; flex-direction: column; gap: 20px; margin-bottom: 36px;
+    }
+    .camp-detail {
+      display: flex; gap: 16px; align-items: flex-start;
+    }
+    .camp-detail-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: rgba(244,123,32,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; flex-shrink: 0;
+    }
+    .camp-detail-text strong { color: #fff; font-size: 0.9rem; }
+    .camp-detail-text p { color: #888; font-size: 0.85rem; margin-top: 2px; }
+    .camp-highlights { display: flex; flex-direction: column; gap: 14px; }
+    .camp-highlight {
+      background: rgba(255,255,255,0.05); border-radius: 10px;
+      padding: 20px; border-left: 3px solid var(--orange);
+    }
+    .camp-highlight strong { color: #fff; font-size: 0.9rem; }
+    .camp-highlight p { color: #888; font-size: 0.85rem; margin-top: 4px; }
+
+    /* ── BOOKING FORM ── */
+    #booking {
+      background: var(--light);
+    }
+    .booking-inner { max-width: 700px; margin: 0 auto; }
+    .booking-inner h2 { text-align: center; }
+    .booking-inner .section-label { text-align: center; display: block; }
+    .booking-inner .section-sub { text-align: center; margin: 0 auto 48px; }
+    form {
+      background: #fff; border-radius: 20px;
+      padding: 48px; box-shadow: 0 4px 40px rgba(0,0,0,0.08);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+    .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label { font-size: 0.85rem; font-weight: 600; color: #444; }
+    input, select, textarea {
+      border: 1.5px solid #e0e0e0; border-radius: 8px;
+      padding: 12px 16px; font-size: 0.95rem; font-family: inherit;
+      transition: border-color 0.2s; outline: none; width: 100%;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--orange);
+    }
+    textarea { resize: vertical; min-height: 100px; }
+    .form-submit {
+      width: 100%; background: var(--orange); color: #fff;
+      border: none; padding: 16px; border-radius: 10px;
+      font-size: 1rem; font-weight: 700; cursor: pointer;
+      transition: opacity 0.2s; margin-top: 8px;
+    }
+    .form-submit:hover { opacity: 0.85; }
+    .form-note {
+      text-align: center; color: #999; font-size: 0.8rem; margin-top: 16px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark); color: #666;
+      padding: 48px; text-align: center;
+    }
+    footer .footer-logo {
+      font-size: 1.6rem; font-weight: 900; color: #fff;
+      margin-bottom: 16px;
+    }
+    footer .footer-logo span { color: var(--orange); }
+    footer .social-links {
+      display: flex; justify-content: center; gap: 24px; margin-bottom: 24px;
+    }
+    footer .social-links a {
+      color: #666; text-decoration: none; font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    footer .social-links a:hover { color: var(--orange); }
+    footer p { font-size: 0.85rem; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav ul { display: none; }
+      nav { padding: 16px 24px; }
+      .hero { padding: 100px 24px 64px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .stat-item:nth-child(2) { border-right: none; }
+      section { padding: 64px 24px; }
+      .about-grid, .camp-grid { grid-template-columns: 1fr; gap: 40px; }
+      .about-img { aspect-ratio: 3/2; }
+      .cards { grid-template-columns: 1fr; }
+      form { padding: 28px 20px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">GÜN<span>23</span>TER</div>
+  <ul>
+    <li><a href="#about">О тренере</a></li>
+    <li><a href="#services">Тренировки</a></li>
+    <li><a href="#camp">Лагерь</a></li>
+    <li><a href="#booking">Запись</a></li>
+  </ul>
+  <a href="#booking" class="cta-nav">Записаться</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🏆 Чемпион Мира 3×3</div>
+    <h1>Михаил<br><span>Гюнтер</span></h1>
+    <p class="subtitle">
+      Мастер спорта по баскетболу. Чемпион мира по баскетболу 3×3.<br>
+      Тренирую тех, кто хочет расти — от азов до профессионального уровня.
+    </p>
+    <div class="hero-buttons">
+      <a href="#booking" class="btn-primary">Записаться на тренировку</a>
+      <a href="#camp" class="btn-secondary">Лагерь Gunter Camp</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-item">
+    <div class="stat-num">🥇</div>
+    <div class="stat-label">Чемпион Мира<br>баскетбол 3×3</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">МС</div>
+    <div class="stat-label">Мастер спорта<br>по баскетболу</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">1028</div>
+    <div class="stat-label">Публикаций<br>в Instagram</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">23</div>
+    <div class="stat-label">Номер на площадке —<br>фирменный знак</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-img">
+      <div class="img-placeholder">
+        <span style="font-size:80px">⛹️</span>
+        <span>Михаил Гюнтер</span>
+      </div>
+    </div>
+    <div>
+      <div class="section-label">О тренере</div>
+      <h2>Играю и тренирую<br>с полной отдачей</h2>
+      <p style="color:#666;line-height:1.8;margin-bottom:24px">
+        Михаил Гюнтер — действующий игрок и профессиональный тренер по баскетболу.
+        Чемпион мира по баскетболу 3×3, мастер спорта. Выступает в соревнованиях
+        FIBA 3×3, ведёт команды на турнирах федерального уровня и передаёт свой
+        опыт следующему поколению игроков.
+      </p>
+      <ul class="achievements">
+        <li>Чемпион Мира по баскетболу 3×3</li>
+        <li>Трёхкратный Чемпион России по баскетболу 3×3</li>
+        <li>Мастер спорта по баскетболу</li>
+        <li>Участник и призёр международных турниров FIBA 3×3</li>
+        <li>Основатель и организатор Günter Camp</li>
+        <li>Тренер команды «Росхим» (3×3)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-inner">
+    <div class="section-label">Тренировки</div>
+    <h2>Выбери свой формат</h2>
+    <p class="section-sub">
+      Индивидуальный подход, конкретные цели, реальный прогресс.
+      Тренируйся с чемпионом мира.
+    </p>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">🎯</div>
+        <h3>Персональная тренировка</h3>
+        <p class="card-sub">
+          Один на один. Полное внимание на твою технику, слабые места и цели.
+          Максимальный прогресс за минимум времени.
+        </p>
+        <ul>
+          <li>Анализ техники с разбором</li>
+          <li>Индивидуальная программа</li>
+          <li>Броски, дриблинг, защита</li>
+          <li>Гибкое расписание</li>
+        </ul>
+        <div class="card-price">Запишись — уточним детали</div>
+      </div>
+
+      <div class="card featured">
+        <div class="card-icon">🏀</div>
+        <h3>Тренировка 3×3</h3>
+        <p class="card-sub">
+          Специализация Михаила — баскетбол 3×3. Командная тактика,
+          быстрые решения, фирменные схемы чемпиона мира.
+        </p>
+        <ul>
+          <li>Тактика и схемы 3×3</li>
+          <li>Командное взаимодействие</li>
+          <li>Подготовка к турнирам</li>
+          <li>Разбор реальных игр</li>
+        </ul>
+        <div class="card-price" style="border-color:#333">Для групп 2–4 человека</div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">👦</div>
+        <h3>Детские тренировки</h3>
+        <p class="card-sub">
+          Для юных баскетболистов от 8 лет. Правильная база, любовь к игре
+          и первые победы — всё это с Мишей.
+        </p>
+        <ul>
+          <li>Базовая техника с нуля</li>
+          <li>Игровые упражнения</li>
+          <li>Работа с координацией</li>
+          <li>Психология победителя</li>
+        </ul>
+        <div class="card-price">Группы и индивидуально</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAMP -->
+<section class="camp" id="camp">
+  <div class="camp-inner">
+    <div class="section-label">Günter Camp</div>
+    <h2>Баскетбольный лагерь<br>на Красной Поляне</h2>
+    <p class="section-sub">
+      Уникальный формат: баскетбол, горы, всё включено.
+      Под руководством трёхкратного чемпиона России.
+    </p>
+    <div class="camp-grid">
+      <div class="camp-info">
+        <div class="camp-details">
+          <div class="camp-detail">
+            <div class="camp-detail-icon">📅</div>
+            <div class="camp-detail-text">
+              <strong>3 – 12 августа 2026</strong>
+              <p>10 дней интенсивной программы</p>
+            </div>
+          </div>
+          <div class="camp-detail">
+            <div class="camp-detail-icon">📍</div>
+            <div class="camp-detail-text">
+              <strong>Красная Поляна, Сочи</strong>
+              <p>Горный воздух и два баскетбольных корта</p>
+            </div>
+          </div>
+          <div class="camp-detail">
+            <div class="camp-detail-icon">🏠</div>
+            <div class="camp-detail-text">
+              <strong>All Inclusive</strong>
+              <p>Проживание, питание, два бассейна</p>
+            </div>
+          </div>
+          <div class="camp-detail">
+            <div class="camp-detail-icon">👥</div>
+            <div class="camp-detail-text">
+              <strong>Две возрастные группы</strong>
+              <p>Дети и взрослые — отдельные программы</p>
+            </div>
+          </div>
+        </div>
+        <a href="#booking" class="btn-primary">Записаться в лагерь</a>
+      </div>
+      <div class="camp-highlights">
+        <div class="camp-highlight">
+          <strong>🏀 Два корта, весь день</strong>
+          <p>Утренние и вечерние тренировки, разборы игр, индивидуальная работа с каждым участником</p>
+        </div>
+        <div class="camp-highlight">
+          <strong>🏆 Турнир внутри лагеря</strong>
+          <p>Командные игры и соревнования — ты почувствуешь атмосферу настоящего чемпионата</p>
+        </div>
+        <div class="camp-highlight">
+          <strong>🌊 Отдых и восстановление</strong>
+          <p>Два бассейна, горная природа, полноценное питание — тело и голова отдыхают между тренировками</p>
+        </div>
+        <div class="camp-highlight">
+          <strong>⚡ Осталось несколько мест</strong>
+          <p>Лагерь почти заполнен — запишись сейчас, чтобы не пропустить</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="booking-inner">
+    <span class="section-label">Запись</span>
+    <h2>Записаться на тренировку</h2>
+    <p class="section-sub">
+      Оставь заявку — Михаил свяжется с тобой и подберёт удобное время.
+    </p>
+    <form id="bookingForm" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Имя *</label>
+          <input type="text" id="name" placeholder="Иван Петров" required>
+        </div>
+        <div class="form-group">
+          <label for="phone">Телефон *</label>
+          <input type="tel" id="phone" placeholder="+7 (___) ___-__-__" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="format">Формат *</label>
+        <select id="format" required>
+          <option value="">— Выбери формат —</option>
+          <option value="personal">Персональная тренировка</option>
+          <option value="3x3">Тренировка 3×3</option>
+          <option value="kids">Детская тренировка</option>
+          <option value="camp">Günter Camp (3–12 августа)</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="age">Возраст / уровень</label>
+          <input type="text" placeholder="Например: 14 лет, начинающий">
+        </div>
+        <div class="form-group">
+          <label for="date">Удобное время</label>
+          <input type="text" placeholder="Например: будни после 18:00">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="comment">Комментарий</label>
+        <textarea id="comment" placeholder="Расскажи о своих целях или вопросах..."></textarea>
+      </div>
+      <button type="submit" class="form-submit">Отправить заявку →</button>
+      <p class="form-note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных</p>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">GÜN<span>23</span>TER</div>
+  <div class="social-links">
+    <a href="https://www.instagram.com/gun23ter" target="_blank">Instagram @gun23ter</a>
+  </div>
+  <p>© 2026 Михаил Гюнтер. Все права защищены.</p>
+</footer>
+
+<script>
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const el = document.querySelector(a.getAttribute('href'));
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    btn.textContent = '✅ Заявка отправлена!';
+    btn.style.background = '#27ae60';
+    btn.disabled = true;
+    // Здесь можно подключить реальную отправку (Telegram Bot, email, etc.)
+  }
+</script>
+
+</body>
+</html>
